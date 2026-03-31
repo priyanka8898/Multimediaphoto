@@ -1,0 +1,69 @@
+﻿@model TblProduct
+@{
+    Layout = null;
+}
+
+<!DOCTYPE html>
+
+<html>
+<head>
+    <meta name="viewport" content="width=device-width" />
+    <title>Index</title>
+</head>
+     @using (@Html.BeginForm("Index", "Sample", FormMethod.Post, new { @enctype = "multipart/form-data" }))
+{
+       <table>
+           <tr>
+          <td>Product Name: </td>
+          <td>@Html.TextBoxFor(e=>e.ProductName)</td>
+               </tr>
+        <tr>
+            <td>Rate: </td>
+            <td>@Html.TextBoxFor(e => e.Rate)</td>
+        </tr>
+        <tr>
+            <td>Gst: </td>
+            <td>@Html.TextBoxFor(e => e.Gst)</td>
+        </tr>
+        <tr>
+            <td>Stock Quantity  </td>
+            <td>@Html.TextBoxFor(e => e.StockQuantity)</td>
+        </tr>
+        <tr>
+            <td>Profile Photo:</td>
+            <td>
+                <input type="file" name="images" multiple />
+         </td>
+
+        </tr>
+        <tr>
+            <td>
+                <input type="submit" value="Click" />
+         </td>
+        </tr>
+       </table>
+}
+<h5>@ViewBag.msg</h5>
+@{
+    List<TblProduct> lst = (List<TblProduct>)ViewData["tblproducts"];
+
+}
+<div>
+    @foreach( var item  in lst)
+    {
+        string[] data = item.ProfilePhoto.Split(",");
+        <div>
+            <h4>@item.ProductName</h4>
+            <span>Rate:<b>@item.Rate</b></span><br/>
+            @foreach( string  d in data)
+            {
+                <img src="~/ProfilePhoto/@item.ProductName/@d"style="height:100px;width:100px" />
+                <span>&nbsp;</span>
+            }
+        </div>
+        <hr/>
+    }
+</div>
+<body>
+</body>
+</html>
